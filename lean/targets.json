@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-233729-6C6C-ThueMorseEqualPalindromicCosts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $t=t_0t_1t_2\\cdots$ be the binary Thue–Morse word, given by $t_0=0$, $t_{2i}=t_i$ and $t_{2i+1}=1-t_i$ for $i\\ge 0$. Write $w_n=t_0\\cdots t_{n-1}$ for its prefix of length $n$.\n\nFor a finite binary word $w$, write $P(w)$ for the smallest number of nonempty consecutive palindrome factors whose concatenation is $w$. An antipalindrome satisfies $w=E(w^{\\mathrm{rev}})$, where $E$ exchanges the two letters. Write $C(w)$ for the smallest number of nonempty consecutive factors, each a palindrome or an antipalindrome, whose concatenation is $w$. The empty word has both costs zero.\n\nAre there prefixes of arbitrarily large palindromic length on which the two costs coincide? Precisely, prove or disprove that for every integer $K\\ge 1$ there is an integer $n\\ge 1$ such that\n$$C(w_n)=P(w_n)\\quad\\text{and}\\quad P(w_n)\\ge K.$$",
+          "title": "Ambrož–Kadlec–Masáková–Pelantová conjecture on equal palindromic costs of Thue–Morse prefixes",
+          "value": "Equality of the two actual minima at arbitrarily large ordinary palindromic costs measures when extending the factor language by antipalindromes yields no improvement on Thue–Morse prefixes."
+        },
+        "zh": {
+          "statement": "设 $t=t_0t_1t_2\\cdots$ 为二元 Thue–Morse 字，满足 $t_0=0$，且对 $i\\ge 0$ 有 $t_{2i}=t_i$、$t_{2i+1}=1-t_i$。记其长度为 $n$ 的前缀为 $w_n=t_0\\cdots t_{n-1}$。\n\n对有限二元字 $w$，令 $P(w)$ 为将其分解为非空连续回文因子所需的最少因子个数。若 $w=E(w^{\\mathrm{rev}})$，则称 $w$ 为反回文，其中 $E$ 交换两种字母。令 $C(w)$ 为将 $w$ 分解为非空连续因子所需的最少因子个数，每个因子允许是回文或反回文。空字的两种长度均为零。\n\n是否存在回文长度任意大、且两种分解长度相等的前缀？具体而言，证明或否证下述命题：对每个整数 $K\\ge 1$，存在整数 $n\\ge 1$，使得\n$$C(w_n)=P(w_n)\\quad\\text{且}\\quad P(w_n)\\ge K.$$",
+          "title": "Ambrož–Kadlec–Masáková–Pelantová 关于 Thue–Morse 前缀两种回文分解长度相等的猜想",
+          "value": "在通常回文分解长度任意大的前缀上，两种最小值仍相等，这刻画出允许反回文因子也无法缩短 Thue–Morse 前缀最优分解的一类现象。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Petr Ambrož",
+          "Ondřej Kadlec",
+          "Zuzana Masáková",
+          "Edita Pelantová"
+        ],
+        "locator": "§6, final paragraph, second conjectural assertion, printed p. 13; Table 2, p. 14. Definitions in §2, p. 3, and §6, p. 13.",
+        "path": "README.md",
+        "prior_credit": "The authors introduced the combined pal-antipal length in §6 and gave numerical examples of equality in Table 2. The pinned Trureturing formalization proves the quantified assertion using an explicit family with both minima equal to m+1 and prefix lengths L(0)=1, L(m+1)=4L(m)-1. The arXiv version formulates the equality assertion as a supposition.",
+        "revision": "375681b7e3a3eb665253d98f0442bc2f3e6ea752",
+        "sha256": "3e5f081589aad8783154695d483cb04b742bb261b544c20127140ac2cf72d2c5"
+      },
+      "state": "preparing",
+      "target_digest": "0d9fc71c1cabda4285500add57946567a998adff649eebb9802d5c75f7684678"
+    }
+  }
 }
