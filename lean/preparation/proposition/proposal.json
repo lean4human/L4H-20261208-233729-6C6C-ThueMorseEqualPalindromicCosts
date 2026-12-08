@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $t=t_0t_1t_2\\cdots$ be the binary Thue–Morse word, given by $t_0=0$, $t_{2i}=t_i$ and $t_{2i+1}=1-t_i$ for $i\\ge 0$. Write $w_n=t_0\\cdots t_{n-1}$ for its prefix of length $n$.",
+      "id": "word",
+      "lean_fragment": "def ThueMorseEqualCost.bit : ℕ → Bool :=\n  Nat.binaryRec false fun b _ parity => b != parity\n\n/-- The literal prefix of length n, beginning with position zero. -/\ndef ThueMorseEqualCost.prefixWord (n : ℕ) : List Bool :=\n  (List.range n).map fun i => ThueMorseEqualCost.bit (0 + i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An antipalindrome satisfies $w=E(w^{\\mathrm{rev}})$, where $E$ exchanges the two letters.",
+      "id": "allowed",
+      "lean_fragment": "def ThueMorseEqualCost.allowed (w : List Bool) : Prop :=\n  List.Palindrome w ∨ w = w.reverse.map Bool.not",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite binary word $w$, write $P(w)$ for the smallest number of nonempty consecutive palindrome factors whose concatenation is $w$.",
+      "id": "minima",
+      "lean_fragment": "def ThueMorseEqualCost.factors (P : List Bool → Prop) (w : List Bool) (k : ℕ) : Prop :=\n  ∃ ps : List (List Bool), ps.flatten = w ∧ ps.length = k ∧\n    ∀ p ∈ ps, p ≠ [] ∧ P p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are there prefixes of arbitrarily large palindromic length on which the two costs coincide? Precisely, prove or disprove that for every integer $K\\ge 1$ there is an integer $n\\ge 1$ such that\n$$C(w_n)=P(w_n)\\quad\\text{and}\\quad P(w_n)\\ge K.$$",
+      "id": "claim",
+      "lean_fragment": "∀ K : ℕ, 1 ≤ K → ∃ n : ℕ, 1 ≤ n ∧\n    cpl (prefixWord n) = pl (prefixWord n) ∧ K ≤ pl (prefixWord n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-375681b7e3a3eb665253d98f0442bc2f3e6ea752",
+  "reading": {
+    "en": {
+      "contribution": "This target asks for equality of the two actual minimum factor counts at arbitrarily large common cost on the fixed Thue–Morse word. The pinned Trureturing construction supplies prefixes of positive lengths L(0)=1 and L(m+1)=4L(m)−1 with both costs m+1.",
+      "credit": "Petr Ambrož, Ondřej Kadlec, Zuzana Masáková and Edita Pelantová stated the supposition in arXiv:1812.00711v2, §6 final paragraph, p. 13, with finite examples in Table 2, p. 14. The complete formal proof is the Trureturing declaration unbounded_equal_cost at commit 28ebd83de70cc263bb273b1f5140cffafc25301c.",
+      "motivation": "Adding antipalindromes to the permitted factors may reduce the ordinary palindromic length. Table 2 records prefixes where the minimum number of factors stays the same.",
+      "statement": "Let $t=t_0t_1t_2\\cdots$ be the binary Thue–Morse word, given by $t_0=0$, $t_{2i}=t_i$ and $t_{2i+1}=1-t_i$ for $i\\ge 0$. Write $w_n=t_0\\cdots t_{n-1}$ for its prefix of length $n$.\n\nFor a finite binary word $w$, write $P(w)$ for the smallest number of nonempty consecutive palindrome factors whose concatenation is $w$. An antipalindrome satisfies $w=E(w^{\\mathrm{rev}})$, where $E$ exchanges the two letters. Write $C(w)$ for the smallest number of nonempty consecutive factors, each a palindrome or an antipalindrome, whose concatenation is $w$. The empty word has both costs zero.\n\nAre there prefixes of arbitrarily large palindromic length on which the two costs coincide? Precisely, prove or disprove that for every integer $K\\ge 1$ there is an integer $n\\ge 1$ such that\n$$C(w_n)=P(w_n)\\quad\\text{and}\\quad P(w_n)\\ge K.$$",
+      "title": "Ambrož–Kadlec–Masáková–Pelantová conjecture on equal palindromic costs of Thue–Morse prefixes"
+    },
+    "zh": {
+      "contribution": "目标询问固定 Thue–Morse 字是否具有两种最小分解长度相等且共同长度任意大的前缀。固定的 Trureturing 构造给出正长度 L(0)=1、L(m+1)=4L(m)−1，对应前缀的两种长度都等于 m+1。",
+      "credit": "Petr Ambrož、Ondřej Kadlec、Zuzana Masáková 和 Edita Pelantová 在 arXiv:1812.00711v2 第 6 节末段（第 13 页）提出该推测，并在表 2（第 14 页）给出有限实例。完整形式化证明见 Trureturing 提交 28ebd83de70cc263bb273b1f5140cffafc25301c 的 unbounded_equal_cost。",
+      "motivation": "允许反回文因子可能减少分解所需的最少因子数。表 2 给出了两种最小值相等的前缀。",
+      "statement": "设 $t=t_0t_1t_2\\cdots$ 为二元 Thue–Morse 字，满足 $t_0=0$，且对 $i\\ge 0$ 有 $t_{2i}=t_i$、$t_{2i+1}=1-t_i$。记其长度为 $n$ 的前缀为 $w_n=t_0\\cdots t_{n-1}$。\n\n对有限二元字 $w$，令 $P(w)$ 为将其分解为非空连续回文因子所需的最少因子个数。若 $w=E(w^{\\mathrm{rev}})$，则称 $w$ 为反回文，其中 $E$ 交换两种字母。令 $C(w)$ 为将 $w$ 分解为非空连续因子所需的最少因子个数，每个因子允许是回文或反回文。空字的两种长度均为零。\n\n是否存在回文长度任意大、且两种分解长度相等的前缀？具体而言，证明或否证下述命题：对每个整数 $K\\ge 1$，存在整数 $n\\ge 1$，使得\n$$C(w_n)=P(w_n)\\quad\\text{且}\\quad P(w_n)\\ge K.$$",
+      "title": "Ambrož–Kadlec–Masáková–Pelantová 关于 Thue–Morse 前缀两种回文分解长度相等的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-233729-6C6C-ThueMorseEqualPalindromicCosts",
+  "review_scope": {
+    "boundary_cases": "The empty word has cost zero in both definitions. Prefix length zero is outside the claim, and threshold one is included.",
+    "correspondence": {
+      "conclusion": "For every K at least one prefix has C(w_n)=P(w_n) and P(w_n)≥K.",
+      "correspondence": "Binary parity yields the literal substitution word. The factor list has the required flattening, exact count, nonempty pieces and the required predicate. Singleton decompositions justify the two Nat.find minima.",
+      "definitions": "The fixed binary Thue–Morse word begins at zero. The two costs minimize the number of nonempty contiguous pieces over ordinary palindromes and over ordinary or exchange-reversal palindromes, respectively.",
+      "hypotheses": "The threshold K and the chosen prefix length n are positive. The word and involution are fixed.",
+      "reviewer": "site-review-r6zHAzbgO0ia4R3j3ZiJfUNtcslKuh53QECYwZmlqH0",
+      "scope": "This is the unbounded equal-cost assertion in §6. Table 2 supplies its finite examples. The explicit family also attains every positive cost exactly.",
+      "source_statement": "https://arxiv.org/html/1812.00711v2#S6.p5 — §6 final paragraph, second supposition, p. 13, with Table 2 on p. 14."
+    },
+    "dependencies": "Lean 4.35.0 and frozen Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The official proof guide accepts an explicit Trureturing pin, and the independently checked proof adapter uses 28ebd83de70cc263bb273b1f5140cffafc25301c.",
+    "domains": "One-sided Boolean word, finite lists of Boolean letters, positive natural thresholds and lengths. The positive integer quantifiers in the manuscript have the same domain.",
+    "nonvacuity": "The threshold has arbitrary positive values. The costs are actual minima and the quantified equality concerns one and the same prefix.",
+    "preparer": "site-publication-375681b7e3a3eb665253d98f0442bc2f3e6ea752",
+    "reviewer": "site-review-r6zHAzbgO0ia4R3j3ZiJfUNtcslKuh53QECYwZmlqH0",
+    "source_sha256": "3e5f081589aad8783154695d483cb04b742bb261b544c20127140ac2cf72d2c5",
+    "target_digest": "0d9fc71c1cabda4285500add57946567a998adff649eebb9802d5c75f7684678"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Petr Ambrož",
+      "Ondřej Kadlec",
+      "Zuzana Masáková",
+      "Edita Pelantová"
+    ],
+    "locator": "§6, final paragraph, second conjectural assertion, printed p. 13; Table 2, p. 14. Definitions in §2, p. 3, and §6, p. 13.",
+    "path": "README.md",
+    "prior_credit": "The authors introduced the combined pal-antipal length in §6 and gave numerical examples of equality in Table 2. The pinned Trureturing formalization proves the quantified assertion using an explicit family with both minima equal to m+1 and prefix lengths L(0)=1, L(m+1)=4L(m)-1. The arXiv version formulates the equality assertion as a supposition.",
+    "revision": "375681b7e3a3eb665253d98f0442bc2f3e6ea752",
+    "sha256": "3e5f081589aad8783154695d483cb04b742bb261b544c20127140ac2cf72d2c5"
+  },
+  "source_digest": "3e5f081589aad8783154695d483cb04b742bb261b544c20127140ac2cf72d2c5",
+  "sources": {
+    "README.md": {
+      "sha256": "3e5f081589aad8783154695d483cb04b742bb261b544c20127140ac2cf72d2c5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-!\nDefinitions adapted from Trureturing, Apache-2.0.\nSource revision: 28ebd83de70cc263bb273b1f5140cffafc25301c.\n-/\n\n/-- The zero-indexed Thue–Morse word, with false = a, true = b. -/\ndef ThueMorseEqualCost.bit : ℕ → Bool :=\n  Nat.binaryRec false fun b _ parity => b != parity\n\n/-- The literal prefix of length n, beginning with position zero. -/\ndef ThueMorseEqualCost.prefixWord (n : ℕ) : List Bool :=\n  (List.range n).map fun i => ThueMorseEqualCost.bit (0 + i)\n\n/-- The ordinary reversal palindrome or the exchange-reversal antipalindrome. -/\ndef ThueMorseEqualCost.allowed (w : List Bool) : Prop :=\n  List.Palindrome w ∨ w = w.reverse.map Bool.not\n\n/-- Exactly k nonempty consecutive factors, each satisfying P. -/\ndef ThueMorseEqualCost.factors (P : List Bool → Prop) (w : List Bool) (k : ℕ) : Prop :=\n  ∃ ps : List (List Bool), ps.flatten = w ∧ ps.length = k ∧\n    ∀ p ∈ ps, p ≠ [] ∧ P p\n\n/-- Singleton factors guarantee existence for either of the two factor languages. -/\nprivate theorem tmEqualCost_factors_exist (P : List Bool → Prop)\n    (hP : ∀ b : Bool, P [b]) (w : List Bool) :\n    ∃ k, ThueMorseEqualCost.factors P w k := by\n  refine ⟨w.length, w.map (fun a => [a]), ?_, by simp, ?_⟩\n  · induction w with\n    | nil => rfl\n    | cons a w ih => simpa using congrArg (List.cons a) ih\n  · intro p hp\n    obtain ⟨a, _, rfl⟩ := List.mem_map.mp hp\n    exact ⟨by simp, hP a⟩\n\n/-- The ordinary palindromic length is an actual minimum. -/\nnoncomputable def ThueMorseEqualCost.pl (w : List Bool) : ℕ := by\n  classical\n  exact Nat.find (tmEqualCost_factors_exist List.Palindrome List.Palindrome.singleton w)\n\n/-- The combined palindrome–antipalindrome length is an actual minimum. -/\nnoncomputable def ThueMorseEqualCost.cpl (w : List Bool) : ℕ := by\n  classical\n  exact Nat.find (tmEqualCost_factors_exist ThueMorseEqualCost.allowed\n    (fun b => Or.inl (List.Palindrome.singleton b)) w)\n\nopen ThueMorseEqualCost in\n/-- Equal mixed and ordinary palindromic lengths on prefixes of arbitrarily large cost. -/\ndef wishpool_target_prop : Prop :=\n  ∀ K : ℕ, 1 ≤ K → ∃ n : ℕ, 1 ≤ n ∧\n    cpl (prefixWord n) = pl (prefixWord n) ∧ K ≤ pl (prefixWord n)\n",
+    "state": "preparing",
+    "target_digest": "0d9fc71c1cabda4285500add57946567a998adff649eebb9802d5c75f7684678"
+  },
+  "target_id": "proposition"
+}

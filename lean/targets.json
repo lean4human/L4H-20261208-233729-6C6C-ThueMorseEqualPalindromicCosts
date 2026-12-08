@@ -24,6 +24,30 @@
           "value": "在通常回文分解长度任意大的前缀上，两种最小值仍相等，这刻画出允许反回文因子也无法缩短 Thue–Morse 前缀最优分解的一类现象。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty word has cost zero in both definitions. Prefix length zero is outside the claim, and threshold one is included.",
+        "correspondence": {
+          "conclusion": "For every K at least one prefix has C(w_n)=P(w_n) and P(w_n)≥K.",
+          "correspondence": "Binary parity yields the literal substitution word. The factor list has the required flattening, exact count, nonempty pieces and the required predicate. Singleton decompositions justify the two Nat.find minima.",
+          "definitions": "The fixed binary Thue–Morse word begins at zero. The two costs minimize the number of nonempty contiguous pieces over ordinary palindromes and over ordinary or exchange-reversal palindromes, respectively.",
+          "hypotheses": "The threshold K and the chosen prefix length n are positive. The word and involution are fixed.",
+          "reviewer": "site-review-r6zHAzbgO0ia4R3j3ZiJfUNtcslKuh53QECYwZmlqH0",
+          "scope": "This is the unbounded equal-cost assertion in §6. Table 2 supplies its finite examples. The explicit family also attains every positive cost exactly.",
+          "source_statement": "https://arxiv.org/html/1812.00711v2#S6.p5 — §6 final paragraph, second supposition, p. 13, with Table 2 on p. 14."
+        },
+        "dependencies": "Lean 4.35.0 and frozen Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The official proof guide accepts an explicit Trureturing pin, and the independently checked proof adapter uses 28ebd83de70cc263bb273b1f5140cffafc25301c.",
+        "domains": "One-sided Boolean word, finite lists of Boolean letters, positive natural thresholds and lengths. The positive integer quantifiers in the manuscript have the same domain.",
+        "evidence": {
+          "audit_sha256": "f63759f5b618b32e6cc48d896ca29928aee5146901c35df2889dbaa120c1712b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "53d73b78ff39e6f7ea1b16c35c35a7651849eb7c7a50e73d1e338268abc39aeb"
+        },
+        "nonvacuity": "The threshold has arbitrary positive values. The costs are actual minima and the quantified equality concerns one and the same prefix.",
+        "preparer": "site-publication-375681b7e3a3eb665253d98f0442bc2f3e6ea752",
+        "reviewer": "site-review-r6zHAzbgO0ia4R3j3ZiJfUNtcslKuh53QECYwZmlqH0",
+        "source_sha256": "3e5f081589aad8783154695d483cb04b742bb261b544c20127140ac2cf72d2c5",
+        "target_digest": "0d9fc71c1cabda4285500add57946567a998adff649eebb9802d5c75f7684678"
+      },
       "source": {
         "authors": [
           "Petr Ambrož",
@@ -37,7 +61,7 @@
         "revision": "375681b7e3a3eb665253d98f0442bc2f3e6ea752",
         "sha256": "3e5f081589aad8783154695d483cb04b742bb261b544c20127140ac2cf72d2c5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0d9fc71c1cabda4285500add57946567a998adff649eebb9802d5c75f7684678"
     }
   }
