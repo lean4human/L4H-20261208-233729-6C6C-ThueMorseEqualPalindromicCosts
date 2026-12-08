@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length zero gives the empty list. The first positive prefix is [false].",
+      "clause": "word",
+      "conclusion": "Both costs refer to the same fixed prefix word.",
+      "definitions": "False is a or 0 and true is b or 1. XOR with the last binary digit gives the fixed point of a ↦ ab, b ↦ ba.",
+      "dependencies": "Nat.binaryRec and List.range provide the word and prefix.",
+      "hypotheses": "The base letter is false. No tail index or choice of infinite word occurs.",
+      "nonvacuity": "The recursion has a base and defines a word at every natural position.",
+      "quantifiers": "Binary recursion gives the even and odd equations for every natural i. List.range n supplies exactly the n positions starting at zero.",
+      "scope_and_credit": "The word is the Thue–Morse word used in Example 3, §4 and §6 of arXiv:1812.00711v2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singletons are ordinary palindromes. The factorization predicate requires every piece to be nonempty.",
+      "clause": "allowed",
+      "conclusion": "A mixed factorization may use an arbitrary combination of the two types.",
+      "definitions": "List.Palindrome is ordinary reversal symmetry. Mapping Bool.not after reversal applies the source exchange E to each reversed letter.",
+      "dependencies": "Mathlib List.Palindrome and Bool.not implement the literal predicates.",
+      "hypotheses": "Mixed pieces satisfy either permitted predicate.",
+      "nonvacuity": "Ordinary singleton pieces make the mixed language sufficient for every word.",
+      "quantifiers": "The allowed predicate is defined for every finite binary word.",
+      "scope_and_credit": "Reversal is defined in §2 and letter exchange after reversal in §6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty list of pieces gives both minima zero on the empty word. Deleting any empty pieces preserves the word and cannot increase the count.",
+      "clause": "minima",
+      "conclusion": "Each cost is the least admissible k, computed by Nat.find on the corresponding factor relation.",
+      "definitions": "Flattening to w fixes order and adjacency. List length counts pieces. The membership condition checks each nonempty piece against the required predicate.",
+      "dependencies": "The private singleton existence theorem supplies each Nat.find. Both definitions compile with Mathlib.",
+      "hypotheses": "The ordinary language uses List.Palindrome. The mixed language uses ThueMorseEqualCost.allowed.",
+      "nonvacuity": "A list of singleton pieces supplies a decomposition on every word, so both minimizations have witnesses.",
+      "quantifiers": "The same factor relation ranges over every finite list of binary pieces and every natural piece count.",
+      "scope_and_credit": "The ordinary minimum comes from §2 and the mixed minimum from §6. Their meanings agree with P and C in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "K=1 is in scope and n=0 is excluded.",
+      "clause": "claim",
+      "conclusion": "The costs coincide on that same prefix, and the ordinary cost reaches or exceeds K.",
+      "definitions": "pl and cpl are the two actual minima on prefixWord n.",
+      "dependencies": "The exact frozen target has only the Mathlib import. The independently compiled adapter uses the fixed Trureturing unbounded_equal_cost declaration.",
+      "hypotheses": "The prefix length n is positive. The lower bound is on ordinary cost.",
+      "nonvacuity": "Table 2 gives examples of positive equal costs. The quantified target demands unbounded common cost.",
+      "quantifiers": "For each positive K an n may depend on K. Positivity makes the manuscript's integer variables and Lean's guarded natural variables range over the same values.",
+      "scope_and_credit": "§6 final paragraph second supposition, arXiv:1812.00711v2 p. 13. Table 2 p. 14 records the first occurrences for costs 1 through 14. The neighboring ratio-two assertion is a separate event.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "53d73b78ff39e6f7ea1b16c35c35a7651849eb7c7a50e73d1e338268abc39aeb",
+  "repository": "lean4human/L4H-20261208-233729-6C6C-ThueMorseEqualPalindromicCosts",
+  "reviewer_operation": "site-review-r6zHAzbgO0ia4R3j3ZiJfUNtcslKuh53QECYwZmlqH0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original §6 assertion concerns prefixes of the fixed Thue–Morse word whose ordinary palindromic lengths are arbitrarily large and whose combined minima coincide with them. The four clauses account for the word, the two admissible-piece languages, the true minimum over complete contiguous factorizations and the positive-threshold assertion. The preceding §6 sentence asks about the factor-two improvement, while §4 defines asymptotics over all factors. The frozen manuscript captures the whole second §6 assertion. The table is finite, and the fixed upstream family theorem supplies the general witnesses. The four named authors receive credit for the proposition and Table 2.",
+  "source_digest": "3e5f081589aad8783154695d483cb04b742bb261b544c20127140ac2cf72d2c5",
+  "target_id": "proposition"
+}
